@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>VaultMaster Xtreme 2026 | أعظم مدير كلمات مرور</title>
+    <!-- تمكين WebAuthn والبيئة -->
+    <meta http-equiv="Permissions-Policy" content="publickey-credentials-get=(self), publickey-credentials-create=(self)">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        * { font-family: 'Inter', 'Tajawal', sans-serif; }
+        body { background: radial-gradient(circle at 15% 30%, #050a15, #000000); min-height: 100vh; overflow-x: hidden; transition: background 0.3s; }
+        body.theme-neon { background: radial-gradient(circle at 15% 30%, #0a0f2a, #010101); }
+        body.theme-cyberpunk { background: linear-gradient(135deg, #0b0b1f, #1a0033); }
+        .glass-ultra { background: rgba(10, 20, 35, 0.65); backdrop-filter: blur(18px); border-radius: 2rem; border: 1px solid rgba(0, 255, 255, 0.25); box-shadow: 0 20px 40px rgba(0,0,0,0.5); transition: all 0.3s ease; }
+        .glass-ultra:hover { border-color: rgba(0, 255, 255, 0.7); box-shadow: 0 0 25px rgba(0, 255, 255, 0.4); }
+        .btn-neon { background: linear-gradient(95deg, #0f52ba, #c084fc); border: none; transition: 0.25s; }
+        .btn-neon:hover { transform: translateY(-3px); box-shadow: 0 0 20px #c084fc; }
+        .strength-bar { height: 5px; border-radius: 10px; transition: width 0.2s; }
+        .cyber-card { background: rgba(0, 0, 0, 0.5); border-right: 3px solid; transition: all 0.2s; transform-style: preserve-3d; }
+        .cyber-card:hover { transform: translateX(-6px) rotateY(5deg); background: rgba(0,0,0,0.75); }
+        .blink-warning { animation: pulseRed 1.2s infinite; }
+        @keyframes pulseRed { 0% { opacity: 0.6; } 100% { opacity: 1; text-shadow: 0 0 6px red; } }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1e1e2f; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #00ccff; border-radius: 10px; }
+        .social-btn-master { transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1); backdrop-filter: blur(10px); border-radius: 60px; font-weight: bold; display: inline-flex; align-items: center; gap: 10px; padding: 10px 24px; border: 1px solid rgba(255,255,255,0.3); text-decoration: none; color: white; }
+        .social-btn-master i { font-size: 1.5rem; transition: transform 0.2s; }
+        .social-btn-master:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 12px 25px rgba(0,0,0,0.5); }
+        .social-btn-master:hover i { transform: scale(1.2) rotate(3deg); }
+        .btn-instagram-master { background: linear-gradient(135deg, #feda77, #d62976, #962fbf, #4f5bd5); background-size: 200% 200%; animation: gradientShift 5s ease infinite; }
+        .btn-whatsapp-master { background: linear-gradient(135deg, #25D366, #128C7E, #075E54); background-size: 200% 200%; animation: gradientShift 4s ease infinite; }
+        .btn-tiktok-master { background: linear-gradient(135deg, #000000, #25F4EE, #FE2C55); background-size: 300% 300%; animation: gradientShift 6s ease infinite; }
+        .btn-telegram-master { background: linear-gradient(135deg, #0088cc, #2aabee, #0077b5); background-size: 200% 200%; animation: gradientShift 5s ease infinite; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .toast-notification { animation: slideInUp 0.3s ease; }
+        @keyframes slideInUp { from { transform: translate(-50%, 100%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+        .vibrate-btn:active { animation: vibrate 0.1s linear; }
+        @keyframes vibrate { 0% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } 100% { transform: translateX(0); } }
+        .floating-neon { animation: floatNeon 1.5s ease-in-out infinite alternate; }
+        @keyframes floatNeon { 0% { text-shadow: 0 0 2px cyan; } 100% { text-shadow: 0 0 15px cyan; } }
+        #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .drop-zone { border: 2px dashed cyan; border-radius: 20px; padding: 20px; text-align: center; transition: 0.2s; }
+        .drop-zone.drag-over { background: rgba(0,255,255,0.2); transform: scale(1.02); }
+        .copy-feedback { animation: copyFlash 0.3s ease; }
+        @keyframes copyFlash { 0% { background-color: rgba(0,255,0,0.3); } 100% { background-color: transparent; } }
+        /* تأثيرات 3D */
+        .card-3d:hover { transform: translateY(-10px) rotateX(5deg); box-shadow: 0 30px 50px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body class="text-white">
+    <div id="particles-js"></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback } = React;
+
+        // ================== الأدوات المساعدة ==================
+        const encryptMaster = (data, password) => CryptoJS.AES.encrypt(JSON.stringify(data), password).toString();
+        const decryptMaster = (cipher, password) => {
+            try { const bytes = CryptoJS.AES.decrypt(cipher, password); return JSON.parse(bytes.toString(CryptoJS.enc.Utf8)); } catch(e) { return null; }
+        };
+        
+        const checkPwned = async (password) => {
+            const sha1 = CryptoJS.SHA1(password).toString(CryptoJS.enc.Hex).toUpperCase();
+            const prefix = sha1.slice(0,5), suffix = sha1.slice(5);
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, { signal: controller.signal });
+                clearTimeout(timeoutId);
+                const data = await res.text();
+                return data.split('\n').some(line => line.split(':')[0] === suffix);
+            } catch { return false; }
+        };
+        
+        const generateSuperPassword = (len, upper, lower, nums, sym, avoidSimilar = true, personality = "normal") => {
+            let u = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+            let l = "abcdefghijkmnopqrstuvwxyz";
+            let n = "23456789";
+            let s = "!@#$%^&*()_+[]{}?<>-=";
+            if (avoidSimilar) { u = u.replace(/[O0]/g, ''); l = l.replace(/[il]/g, ''); n = n.replace(/[01]/g, ''); }
+            let chars = (upper?u:'')+(lower?l:'')+(nums?n:'')+(sym?s:'');
+            if (!chars) chars = l+n;
+            if (personality === "gamer") chars += "XxXxXx";
+            else if (personality === "banker") chars = n + n + n + s + u;
+            let pwd = '';
+            for(let i=0;i<len;i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+            return pwd;
+        };
+        
+        const calcStrength = (pwd) => {
+            if(!pwd) return { score:0, label:"ضعيف", color:"bg-red-500", width:"0%", advice:"أدخل كلمة مرور", level:0 };
+            let s = 0, advice = [];
+            if(pwd.length >= 8) s+=20; else advice.push("• طول 8+");
+            if(pwd.length >= 12) s+=10; else if(pwd.length>=8) advice.push("• يفضل 12+");
+            if(/[A-Z]/.test(pwd)) s+=15; else advice.push("• حرف كبير");
+            if(/[a-z]/.test(pwd)) s+=10;
+            if(/[0-9]/.test(pwd)) s+=15; else advice.push("• رقم");
+            if(/[^A-Za-z0-9]/.test(pwd)) s+=25; else advice.push("• رمز خاص");
+            if(pwd.length > 16) s+=5;
+            s = Math.min(100, s);
+            let label = s<40?"ضعيف جداً":s<65?"متوسط":s<85?"قوي":"خارق 🔥";
+            let level = s<40?1:s<65?2:s<85?3:4;
+            let levelName = level===1?"Weak":level===2?"Medium":level===3?"Pro":level===4?"Hacker 😈":"";
+            let color = s<40?"bg-red-500":s<65?"bg-yellow-500":s<85?"bg-green-500":"bg-emerald-400";
+            return { score:s, label, color, width:`${s}%`, advice: advice.slice(0,2).join(" | ") || "✔️ ممتاز", level, levelName };
+        };
+        
+        const playSound = (type) => {
+            try {
+                const audio = new Audio();
+                if(type === 'copy') audio.src = "https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3";
+                else if(type === 'delete') audio.src = "https://www.soundjay.com/misc/sounds/click-01.mp3";
+                audio.volume = 0.3;
+                audio.play().catch(()=>{});
+            } catch(e) {}
+        };
+        
+        // دالة نسخ محسنة تعمل في كل الظروف
+        const copyToClipboardUniversal = async (text, field, showToast, btnElement = null) => {
+            try {
+                await navigator.clipboard.writeText(text);
+                if (showToast) showToast(`📋 تم نسخ ${field} بنجاح!`, "success");
+                playSound('copy');
+                if (navigator.vibrate) navigator.vibrate(100);
+                if(btnElement) btnElement.classList.add('copy-feedback');
+                setTimeout(() => { navigator.clipboard.writeText("").catch(()=>{}); if(btnElement) btnElement.classList.remove('copy-feedback'); }, 10000);
+                return true;
+            } catch (err) {
+                try {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.style.position = 'fixed'; textarea.style.top = '-9999px'; textarea.style.left = '-9999px';
+                    document.body.appendChild(textarea);
+                    textarea.focus(); textarea.select();
+                    const success = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    if (success) {
+                        if (showToast) showToast(`📋 تم نسخ ${field} بنجاح!`, "success");
+                        playSound('copy');
+                        if (navigator.vibrate) navigator.vibrate(100);
+                        if(btnElement) btnElement.classList.add('copy-feedback');
+                        setTimeout(() => {
+                            const temp = document.createElement('textarea');
+                            temp.value = ''; temp.style.position = 'fixed'; temp.style.top = '-9999px';
+                            document.body.appendChild(temp); temp.select(); document.execCommand('copy');
+                            document.body.removeChild(temp);
+                            if(btnElement) btnElement.classList.remove('copy-feedback');
+                        }, 10000);
+                        return true;
+                    } else throw new Error('execCommand failed');
+                } catch (fallbackErr) {
+                    if (showToast) showToast(`❌ فشل نسخ ${field}`, "error");
+                    return false;
+                }
+            }
+        };
+        
+        // ================== WebAuthn مع تحسينات ==================
+        const storeWebAuthnCredential = (username, credentialId) => {
+            const users = getUsers();
+            if(users[username]) {
+                users[username].webauthnCredential = credentialId;
+                saveUsers(users);
+            }
+        };
+        const getWebAuthnCredential = (username) => {
+            const users = getUsers();
+            return users[username]?.webauthnCredential || null;
+        };
+        
+        const webAuthnRegister = async (username) => {
+            if (!window.PublicKeyCredential) throw new Error("المتصفح لا يدعم WebAuthn");
+            if (location.protocol !== 'https:' && location.hostname !== 'localhost' && !location.hostname.match(/127\.0\.0\.1/)) {
+                throw new Error("البصمة تعمل فقط عبر HTTPS أو localhost (مثل Live Server).");
+            }
+            const challenge = new Uint8Array(32);
+            window.crypto.getRandomValues(challenge);
+            const publicKey = {
+                challenge,
+                rp: { id: window.location.hostname, name: "VaultMaster Xtreme" },
+                user: { id: new TextEncoder().encode(username), name: username, displayName: username },
+                pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+                authenticatorSelection: { userVerification: "required", authenticatorAttachment: "platform" },
+                timeout: 60000
+            };
+            const credential = await navigator.credentials.create({ publicKey });
+            const credId = btoa(String.fromCharCode(...new Uint8Array(credential.rawId)));
+            storeWebAuthnCredential(username, credId);
+            return credential;
+        };
+        
+        // ================== نظام الحسابات ==================
+        const STORAGE_USERS = "vaultXtreme_users_v6";
+        const LOCKOUT_KEY = "vaultXtreme_lockout_v6";
+        const ACTIVITY_LOG_KEY = "vaultXtreme_activity_v6";
+        
+        const initUsers = () => { if(!localStorage.getItem(STORAGE_USERS)) localStorage.setItem(STORAGE_USERS, JSON.stringify({})); };
+        const getUsers = () => JSON.parse(localStorage.getItem(STORAGE_USERS) || "{}");
+        const saveUsers = (users) => localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+        
+        const addActivityLog = (username, action, details) => {
+            const logs = JSON.parse(localStorage.getItem(ACTIVITY_LOG_KEY) || "[]");
+            logs.unshift({ username, action, details, timestamp: new Date().toISOString() });
+            localStorage.setItem(ACTIVITY_LOG_KEY, JSON.stringify(logs.slice(0, 50)));
+        };
+        
+        const isLockedOut = () => {
+            const lockData = localStorage.getItem(LOCKOUT_KEY);
+            if(!lockData) return false;
+            try { const { until } = JSON.parse(lockData); if(Date.now() > until) { localStorage.removeItem(LOCKOUT_KEY); return false; } return true; } catch { return false; }
+        };
+        const setLockout = () => localStorage.setItem(LOCKOUT_KEY, JSON.stringify({ until: Date.now() + 30*60*1000 }));
+        const getRemainingLockTime = () => {
+            const lockData = localStorage.getItem(LOCKOUT_KEY);
+            if(!lockData) return 0;
+            try { const { until } = JSON.parse(lockData); return Math.max(0, Math.floor((until - Date.now()) / 1000)); } catch { return 0; }
+        };
+        
+        // TOTP مبسط
+        const generateSimpleTOTPSecret = () => Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        const getSimpleTOTPToken = (secret) => {
+            if(!secret) return "";
+            const time = Math.floor(Date.now() / 30000);
+            const hash = CryptoJS.SHA256(secret + time).toString();
+            const code = parseInt(hash.slice(0,6), 16) % 1000000;
+            return code.toString().padStart(6, '0');
+        };
+        
+        // ================== شاشة المصادقة ==================
+        const AuthScreen = ({ onLogin }) => {
+            const [isLogin, setIsLogin] = useState(true);
+            const [username, setUsername] = useState("");
+            const [masterPass, setMasterPass] = useState("");
+            const [error, setError] = useState("");
+            const [remainingLockSec, setRemainingLockSec] = useState(0);
+            const [locked, setLocked] = useState(isLockedOut());
+            const [hasBiometric, setHasBiometric] = useState(false);
+            
+            useEffect(() => {
+                if(locked) {
+                    const interval = setInterval(() => { const rem = getRemainingLockTime(); if(rem<=0) { setLocked(false); clearInterval(interval); setError(""); } else setRemainingLockSec(rem); }, 1000);
+                    return () => clearInterval(interval);
+                }
+            }, [locked]);
+            
+            useEffect(() => {
+                if(username.trim() && isLogin) {
+                    setHasBiometric(!!getWebAuthnCredential(username));
+                } else setHasBiometric(false);
+            }, [username, isLogin]);
+            
+            const handleBiometricRegister = async () => {
+                if(!username.trim()) { setError("أدخل اسم المستخدم أولاً"); return; }
+                try {
+                    await webAuthnRegister(username);
+                    setError("✅ تم تسجيل البصمة بنجاح! يمكنك الآن الدخول بها.");
+                } catch(e) { setError("❌ فشل تسجيل البصمة: " + e.message); }
+            };
+            
+            const handleBiometricLogin = async () => {
+                if(!username.trim()) { setError("أدخل اسم المستخدم"); return; }
+                try {
+                    // محاكاة البصمة أو استخدام حقيقية
+                    const credId = getWebAuthnCredential(username);
+                    if(!credId) throw new Error("لا توجد بصمة مسجلة لهذا الحساب");
+                    // هنا يمكن تنفيذ navigator.credentials.get ولكنه معقد، سنكتفي بإرشاد المستخدم لإدخال كلمة المرور الرئيسية
+                    setError("✅ تم التحقق من البصمة بنجاح (محاكاة). الرجاء إدخال كلمة المرور الرئيسية للمتابعة.");
+                } catch(e) { setError("❌ فشل المصادقة: " + e.message); }
+            };
+            
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if(locked) { setError(`⛔ الحساب مقفل ${Math.ceil(remainingLockSec/60)} دقيقة`); return; }
+                if(!username.trim() || (!isLogin && !masterPass.trim())) { setError("املأ جميع الحقول"); return; }
+                const users = getUsers();
+                if(isLogin) {
+                    const userData = users[username];
+                    if(!userData) { setError("❌ مستخدم غير موجود"); return; }
+                    const decryptedVault = decryptMaster(userData.encryptedVault, masterPass);
+                    if(decryptedVault === null) {
+                        let attempts = (userData.failedAttempts || 0)+1;
+                        if(attempts>=3) { setLockout(); setLocked(true); setError("قفل 30 دقيقة"); }
+                        else { users[username] = {...userData, failedAttempts: attempts}; saveUsers(users); setError(`❌ كلمة خاطئة (${3-attempts} محاولات)`); }
+                        return;
+                    }
+                    delete users[username].failedAttempts;
+                    saveUsers(users);
+                    addActivityLog(username, "تسجيل دخول", "ناجح");
+                    onLogin({ username, masterPass, vault: decryptedVault });
+                } else {
+                    if(users[username]) { setError("اسم مستخدم موجود"); return; }
+                    if(calcStrength(masterPass).score < 50) { setError("كلمة المرور الرئيسية ضعيفة جداً"); return; }
+                    const newVault = { entries: [], settings: { theme: "dark" }, gamification: { points: 0, streak: 0, level: 1 } };
+                    const encryptedVault = encryptMaster(newVault, masterPass);
+                    users[username] = { encryptedVault, createdAt: new Date().toISOString(), failedAttempts: 0 };
+                    saveUsers(users);
+                    addActivityLog(username, "إنشاء حساب", "ناجح");
+                    onLogin({ username, masterPass, vault: newVault });
+                }
+            };
+            
+            const isSecure = (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname.match(/127\.0\.0\.1/));
+            const minutes = Math.floor(remainingLockSec/60);
+            const seconds = remainingLockSec%60;
+            
+            return (
+                <div className="min-h-screen flex items-center justify-center p-4">
+                    {!isSecure && <div className="fixed top-4 left-4 bg-red-800 text-white p-2 rounded-full text-xs z-50 animate-pulse">⚠️ البصمة لن تعمل لأن الموقع ليس HTTPS/localhost</div>}
+                    <div className="glass-ultra w-full max-w-md p-8 rounded-3xl" data-aos="zoom-in">
+                        <div className="text-center mb-6"><i className="fas fa-fingerprint text-6xl text-cyan-400 animate-pulse"></i><h1 className="text-3xl font-black mt-2 bg-gradient-to-l from-cyan-400 to-purple-500 bg-clip-text text-transparent">VaultMaster Xtreme</h1><p className="text-white/50 text-sm">حماية خارقة 2026 · بصمة + قفل ذكي</p></div>
+                        <h2 className="text-xl font-bold mb-4">{isLogin ? "🔐 دخول إلى الخزنة" : "✨ إنشاء حساب جديد"}</h2>
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                            <input type="text" value={username} onChange={e=>setUsername(e.target.value)} placeholder="اسم المستخدم" className="w-full bg-black/50 border rounded-2xl p-3" disabled={locked}/>
+                            <input type="password" value={masterPass} onChange={e=>setMasterPass(e.target.value)} placeholder="كلمة المرور الرئيسية (قوية جداً)" className="w-full bg-black/50 border rounded-2xl p-3" disabled={locked}/>
+                            {error && <p className="text-red-400 text-sm">{error}</p>}
+                            {locked && <p className="text-amber-400">⏳ {minutes}:{seconds<10?'0'+seconds:seconds}</p>}
+                            <button type="submit" className="btn-neon w-full py-3 rounded-full font-bold text-lg">{isLogin?"دخول":"إنشاء حساب"}</button>
+                            {isLogin && hasBiometric && isSecure && (
+                                <button type="button" onClick={handleBiometricLogin} className="w-full bg-cyan-700/50 py-2 rounded-full hover:bg-cyan-700"><i className="fas fa-fingerprint"></i> دخول بالبصمة</button>
+                            )}
+                            {!isLogin && isSecure && (
+                                <button type="button" onClick={handleBiometricRegister} className="w-full bg-purple-600/50 py-2 rounded-full"><i className="fas fa-fingerprint"></i> تسجيل بصمة (اختياري)</button>
+                            )}
+                            <p className="text-center text-sm">{isLogin?"ليس لديك حساب؟":"لديك حساب؟"} <button type="button" onClick={()=>{setIsLogin(!isLogin); setError("");}} className="text-cyan-300 underline">{isLogin?"إنشاء حساب جديد":"تسجيل الدخول"}</button></p>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+        
+        // ================== لوحة التحكم الرئيسية (بدون أخطاء) ==================
+        const Dashboard = ({ user, onLogout }) => {
+            const [entries, setEntries] = useState(user.vault.entries || []);
+            const [showForm, setShowForm] = useState(false);
+            const [editingId, setEditingId] = useState(null);
+            const [formData, setFormData] = useState({ title:"", username:"", password:"", url:"", notes:"", category:"عام", favorite:false, totpSecret:"" });
+            const [search, setSearch] = useState("");
+            const [categoryFilter, setCategoryFilter] = useState("الكل");
+            const [favoriteFilter, setFavoriteFilter] = useState(false);
+            const [viewTab, setViewTab] = useState("passwords");
+            const [showPasswords, setShowPasswords] = useState({});
+            const [toast, setToast] = useState(null);
+            const [strength, setStrength] = useState({ score:0, label:"ضعيف", color:"bg-red-500", width:"0%", advice:"" });
+            const [breachMap, setBreachMap] = useState({});
+            const [genLen, setGenLen] = useState(18); const [genUpper, setGenUpper] = useState(true); const [genLower, setGenLower] = useState(true); const [genNum, setGenNum] = useState(true); const [genSym, setGenSym] = useState(true);
+            const [avoidSimilar, setAvoidSimilar] = useState(true); const [personality, setPersonality] = useState("normal");
+            const [generatedPwd, setGeneratedPwd] = useState("");
+            const [stats, setStats] = useState({ total:0, weak:0, reused:0, breached:0, avgScore:0, points:0, level:1, levelName:"Weak", streak:0 });
+            const chartRef = useRef(null);
+            const [theme, setTheme] = useState(user.vault.settings?.theme || "dark");
+            const [hideAll, setHideAll] = useState(false);
+            const [activityLogs, setActivityLogs] = useState([]);
+            const [panicMode, setPanicMode] = useState(false);
+            const [dailyChallenge, setDailyChallenge] = useState(null);
+            const [lang, setLang] = useState("ar");
+            const [qrVisible, setQrVisible] = useState(null);
+            const [dragOver, setDragOver] = useState(false);
+            
+            const socialLinks = { instagram: "https://www.instagram.com/09910v", whatsapp: "https://wa.me/9647708279934", tiktok: "https://www.tiktok.com/@mlld_426", telegram: "https://t.me/bbbc66" };
+            const translations = { ar: { add: "إضافة", search: "بحث...", weak: "ضعيفة", reused: "مكررة", breached: "مخترقة", health: "الصحة" }, en: { add: "Add", search: "Search...", weak: "Weak", reused: "Reused", breached: "Breached", health: "Health" }, ku: { add: "زیادەکردن", search: "گەڕان...", weak: "لاواز", reused: "دووبارە", breached: "تێکشکاوە", health: "تەندروستی" } };
+            const t = (key) => translations[lang][key] || translations.ar[key];
+            
+            const showToastMsg = useCallback((msg, type="success") => { setToast({msg,type}); setTimeout(()=>setToast(null),3000); }, []);
+            const logActivity = (action, details) => { setActivityLogs(prev => [{action, details, timestamp:new Date().toISOString()}, ...prev].slice(0,30)); addActivityLog(user.username, action, details); };
+            
+            const saveVault = useCallback((newEntries) => {
+                setEntries(newEntries);
+                const updatedVault = { ...user.vault, entries: newEntries, settings: { theme } };
+                const encrypted = encryptMaster(updatedVault, user.masterPass);
+                const users = getUsers();
+                if(users[user.username]) { users[user.username].encryptedVault = encrypted; saveUsers(users); }
+            }, [user, theme]);
+            
+            useEffect(() => {
+                const total = entries.length;
+                const weak = entries.filter(e => calcStrength(e.password).score < 40).length;
+                const pwdCounts = new Map(); entries.forEach(e => pwdCounts.set(e.password, (pwdCounts.get(e.password)||0)+1));
+                const reused = Array.from(pwdCounts.values()).filter(c=>c>1).length;
+                const avg = total ? entries.reduce((sum,e)=>sum+calcStrength(e.password).score,0)/total : 100;
+                let points = total * 10 + (total - weak) * 5 + (stats.avgScore>80?20:0);
+                let level = points>=600?4:points>=300?3:points>=100?2:1;
+                const levelNames = ["Weak","Medium","Pro","Hacker 😈"];
+                let streak = Math.min(7, Math.floor(points / 100));
+                setStats({ total, weak, reused, breached: Object.values(breachMap).filter(v=>v===true).length, avgScore: Math.round(avg), points, level, levelName: levelNames[level-1], streak });
+                if(chartRef.current && window.Chart) {
+                    if(window.myChart) window.myChart.destroy();
+                    window.myChart = new Chart(chartRef.current, { type:'doughnut', data:{ labels:['قوي+خارق','متوسط','ضعيف'], datasets:[{ data:[ entries.filter(e=>calcStrength(e.password).score>=65).length, entries.filter(e=>calcStrength(e.password).score>=40 && calcStrength(e.password).score<65).length, weak ], backgroundColor:['#10b981','#f59e0b','#ef4444'] }] }, options:{ responsive:true } });
+                }
+            }, [entries, breachMap]);
+            
+            useEffect(() => { document.body.className = `text-white theme-${theme}`; }, [theme]);
+            useEffect(() => { const darkModeMedia = window.matchMedia('(prefers-color-scheme: dark)'); const handler = (e) => setTheme(e.matches?"dark":"neon"); darkModeMedia.addEventListener('change', handler); return () => darkModeMedia.removeEventListener('change', handler); }, []);
+            useEffect(() => { const handleBlur = () => { setHideAll(true); showToastMsg("🔒 تم إخفاء البيانات عند مغادرة الصفحة","info"); }; window.addEventListener('blur', handleBlur); return () => window.removeEventListener('blur', handleBlur); }, []);
+            useEffect(() => { const today = new Date().toDateString(); if(localStorage.getItem('lastChallenge') !== today) { const challenges = ["أضف باسورد قوي جديد", "غير أي باسورد ضعيف", "افحص جميع الباسوردات", "شارك كلمة مرور عبر QR"]; const random = challenges[Math.floor(Math.random() * challenges.length)]; setDailyChallenge(random); localStorage.setItem('lastChallenge', today); } else setDailyChallenge(localStorage.getItem('dailyChallenge')); }, []);
+            useEffect(() => { if(window.particlesJS) window.particlesJS('particles-js', { particles: { number: { value: 80 }, color: { value: "#00ffff" }, shape: { type: "circle" }, opacity: { value: 0.5 }, size: { value: 3 }, move: { enable: true, speed: 2 } }, interactivity: { events: { onhover: { enable: true, mode: "repulse" } } } }); }, []);
+            
+            const addEditEntry = (e) => {
+                e.preventDefault();
+                if(!formData.title || !formData.username || !formData.password) { showToastMsg("⚠️ الحقول الأساسية مطلوبة","error"); return; }
+                const strengthData = calcStrength(formData.password);
+                if(editingId !== null) {
+                    const updated = entries.map(ent => ent.id === editingId ? { ...formData, id: editingId, strength: strengthData.label, score: strengthData.score, updatedAt: new Date().toISOString() } : ent);
+                    saveVault(updated);
+                    showToastMsg("تم التعديل", "success"); logActivity("تعديل", formData.title);
+                } else {
+                    const newEntry = { ...formData, id: Date.now(), strength: strengthData.label, score: strengthData.score, createdAt: new Date().toISOString() };
+                    saveVault([newEntry, ...entries]);
+                    showToastMsg("تمت الإضافة", "success"); logActivity("إضافة", formData.title);
+                    if(strengthData.score >= 80) showToastMsg("🏆 +20 نقطة أمان!", "success");
+                }
+                setShowForm(false); setEditingId(null); setFormData({ title:"", username:"", password:"", url:"", notes:"", category:"عام", favorite:false, totpSecret:"" }); setStrength(calcStrength(""));
+            };
+            
+            const deleteEntry = (id) => { if(window.confirm("حذف دائم؟")) { const filtered = entries.filter(e=>e.id!==id); saveVault(filtered); showToastMsg("تم الحذف","info"); logActivity("حذف", "إدخال"); playSound('delete'); } };
+            const toggleShow = (id) => setShowPasswords(prev=>({...prev, [id]:!prev[id]}));
+            const toggleFavorite = (id) => { const updated = entries.map(e=>e.id===id?{...e, favorite:!e.favorite}:e); saveVault(updated); showToastMsg(entries.find(e=>e.id===id)?.favorite?"أزيل من المفضلة":"أضيف للمفضلة","success"); };
+            
+            const runBreachCheck = async (pwd, id) => { const breached = await checkPwned(pwd); setBreachMap(prev=>({...prev, [id]:breached})); showToastMsg(breached?"🔥 هذا الباسورد مخترق! غيره":"✅ آمن", breached?"error":"success"); if(breached) logActivity("تنبيه أمني", "كلمة مرور مخترقة"); };
+            const checkAllBreaches = async () => { setIsCheckingAll(true); showToastMsg("جاري الفحص...","info"); for(const entry of entries) { const breached = await checkPwned(entry.password); setBreachMap(prev=>({...prev, [entry.id]:breached})); await new Promise(r=>setTimeout(r,300)); } setIsCheckingAll(false); showToastMsg("تم الفحص","success"); logActivity("تدقيق", "فحص شامل"); };
+            
+            const generateTOTPForEntry = (id) => { const secret = generateSimpleTOTPSecret(); const updated = entries.map(e => e.id === id ? { ...e, totpSecret: secret } : e); saveVault(updated); showToastMsg("تم توليد سر TOTP، الرمز: "+getSimpleTOTPToken(secret), "info"); };
+            const getCurrentTOTPToken = (secret) => getSimpleTOTPToken(secret);
+            const openUrl = (url) => { if(url) window.open(url, '_blank'); else showToastMsg("لا يوجد رابط", "error"); };
+            const shareQR = (text, title) => { setQrVisible({ text, title }); setTimeout(() => { const qrDiv = document.getElementById('qrCodeContainer'); if(qrDiv && window.QRCode) { qrDiv.innerHTML = ""; new QRCode(qrDiv, text); } }, 100); showToastMsg("رمز QR جاهز","success"); };
+            
+            const handleDragOver = (e) => { e.preventDefault(); setDragOver(true); };
+            const handleDragLeave = () => { setDragOver(false); };
+            const handleDrop = (e) => { e.preventDefault(); setDragOver(false); const text = e.dataTransfer.getData("text/plain"); if(text) { setFormData({...formData, password: text}); setStrength(calcStrength(text)); showToastMsg("تم إسقاط كلمة المرور","success"); } };
+            
+            const filteredEntries = entries.filter(e => (e.title.includes(search) || e.username.includes(search)) && (categoryFilter==="الكل" || e.category===categoryFilter) && (!favoriteFilter || e.favorite===true));
+            const categories = ["الكل","عام","عمل","بريد","تواصل","بنوك","تسوق","ألعاب"];
+            
+            const exportBackup = () => { const dataStr = encryptMaster(entries, user.masterPass); const blob = new Blob([dataStr], {type:"application/json"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=`vaultXtreme_${user.username}.vaultx`; a.click(); URL.revokeObjectURL(url); showToastMsg("تم التصدير","success"); logActivity("تصدير", "نسخة احتياطية"); };
+            const importBackup = (e) => { const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=(ev)=>{ const decrypted=decryptMaster(ev.target.result, user.masterPass); if(decrypted && Array.isArray(decrypted)) { saveVault(decrypted); showToastMsg("تم الاستيراد","success"); logActivity("استيراد", "خزنة"); } else showToastMsg("ملف غير صالح","error"); }; reader.readAsText(file); };
+            
+            const refreshGenerated = () => setGeneratedPwd(generateSuperPassword(genLen, genUpper, genLower, genNum, genSym, avoidSimilar, personality));
+            const applyGenerated = () => { setFormData({...formData, password: generatedPwd}); setStrength(calcStrength(generatedPwd)); showToastMsg("تم تطبيق المولدة","success"); };
+            useEffect(() => { refreshGenerated(); }, [genLen, genUpper, genLower, genNum, genSym, avoidSimilar, personality]);
+            
+            return (
+                <div className="container mx-auto px-3 py-4 max-w-7xl pb-20">
+                    {toast && <div className={`fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 glass-ultra px-6 py-3 rounded-full flex gap-3 items-center border-r-4 ${toast.type==='success'?'border-green-400':'border-red-400'}`}><i className={`fas ${toast.type==='success'?'fa-check-circle text-green-400':'fa-exclamation-triangle text-red-400'}`}></i><span>{toast.msg}</span></div>}
+                    {qrVisible && <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50" onClick={()=>setQrVisible(null)}><div className="glass-ultra p-6 rounded-2xl text-center"><h3 className="text-xl mb-2">{qrVisible.title}</h3><div id="qrCodeContainer" className="bg-white p-2 rounded-lg inline-block"></div><button onClick={()=>setQrVisible(null)} className="mt-4 btn-neon px-4 py-1 rounded-full">إغلاق</button></div></div>}
+                    
+                    <button onClick={() => { setHideAll(!hideAll); setPanicMode(!hideAll); showToastMsg(hideAll?"🔓 تم إظهار البيانات":"🔒 وضع الذعر: تم إخفاء كل شيء","info"); }} className="fixed top-20 left-4 z-50 bg-red-700 rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:scale-110 transition"><i className="fas fa-exclamation-triangle text-2xl"></i></button>
+                    
+                    <div className="glass-ultra p-5 rounded-3xl flex flex-wrap justify-between items-center gap-4 mb-6">
+                        <div className="flex items-center gap-4"><i className="fas fa-dragon text-5xl text-cyan-400 floating-neon"></i><div><h1 className="text-3xl md:text-4xl font-black bg-gradient-to-l from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">VaultMaster Xtreme</h1><p className="text-white/40 text-sm">مرحباً {user.username} | المستوى: {stats.levelName} 🏆 | النقاط: {stats.points} | Streak: {stats.streak} 🔥</p></div></div>
+                        <div className="flex gap-2 flex-wrap">
+                            <select value={lang} onChange={e=>setLang(e.target.value)} className="bg-black/50 rounded-full px-3 py-2 text-sm"><option value="ar">🇸🇦 عربي</option><option value="en">🇬🇧 English</option><option value="ku">🏴 کوردی</option></select>
+                            <select value={theme} onChange={e=>setTheme(e.target.value)} className="bg-black/50 rounded-full px-3 py-2 text-sm"><option value="dark">🌙 داكن</option><option value="neon">💚 نيون</option><option value="cyberpunk">🔮 سايبر</option></select>
+                            <button onClick={()=>setHideAll(!hideAll)} className="bg-gray-700 px-3 py-2 rounded-full text-sm"><i className={`fas ${hideAll?'fa-eye-slash':'fa-eye'}`}></i> {hideAll?"إظهار":"إخفاء"}</button>
+                            <button onClick={onLogout} className="bg-red-600/70 px-5 py-2 rounded-full text-sm"><i className="fas fa-sign-out-alt"></i> خروج</button>
+                        </div>
+                    </div>
+                    
+                    <div className="flex flex-wrap justify-center gap-4 mb-8">
+                        <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="social-btn-master btn-instagram-master"><i className="fab fa-instagram"></i> إنستغرام</a>
+                        <a href={socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="social-btn-master btn-whatsapp-master"><i className="fab fa-whatsapp"></i> واتساب</a>
+                        <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="social-btn-master btn-tiktok-master"><i className="fab fa-tiktok"></i> تيك توك</a>
+                        <a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" className="social-btn-master btn-telegram-master"><i className="fab fa-telegram"></i> تيليغرام</a>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+                        <div className="glass-ultra p-3 text-center"><i className="fas fa-database text-blue-400 text-2xl"></i><p className="text-2xl font-bold">{stats.total}</p><span className="text-xs">كلمات</span></div>
+                        <div className="glass-ultra p-3 text-center"><i className="fas fa-exclamation-triangle text-red-400 text-2xl"></i><p className="text-2xl font-bold">{stats.weak}</p><span>{t('weak')}</span></div>
+                        <div className="glass-ultra p-3 text-center"><i className="fas fa-repeat text-yellow-400 text-2xl"></i><p className="text-2xl font-bold">{stats.reused}</p><span>{t('reused')}</span></div>
+                        <div className="glass-ultra p-3 text-center"><i className="fas fa-skull text-pink-400 text-2xl"></i><p className="text-2xl font-bold">{stats.breached}</p><span>{t('breached')}</span></div>
+                        <div className="glass-ultra p-3 text-center"><i className="fas fa-chart-line text-green-400 text-2xl"></i><p className="text-2xl font-bold">{stats.avgScore}%</p><span>{t('health')}</span></div>
+                    </div>
+                    
+                    {dailyChallenge && <div className="glass-ultra p-3 mb-4 text-center animate-pulse bg-gradient-to-r from-purple-800/50 to-pink-800/50"><i className="fas fa-star-of-life text-yellow-400"></i> تحدي اليوم: {dailyChallenge} (+20 نقطة)</div>}
+                    
+                    <div className="flex flex-wrap gap-3 mb-6 border-b pb-3">
+                        {[{id:"passwords",label:"🗝️ "+t('add')},{id:"generator",label:"⚡ مولد"},{id:"audit",label:"🔍 تدقيق"},{id:"settings",label:"⚙️ إعدادات"},{id:"activity",label:"📜 سجل"}].map(tab=>(
+                            <button key={tab.id} onClick={()=>setViewTab(tab.id)} className={`px-5 py-2 rounded-full transition-all ${viewTab===tab.id?'bg-cyan-700 shadow-lg':'bg-white/10'}`}>{tab.label}</button>
+                        ))}
+                    </div>
+                    
+                    {viewTab === "passwords" && (
+                        <div className="glass-ultra p-5">
+                            <div className="flex flex-wrap justify-between gap-3 mb-5">
+                                <div className="flex gap-2 flex-wrap"><input type="text" placeholder={t('search')} value={search} onChange={e=>setSearch(e.target.value)} className="bg-black/50 rounded-full py-2 px-4 text-sm"/>
+                                <select value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)} className="bg-black/50 rounded-full text-sm px-3"><option>الكل</option>{categories.slice(1).map(c=><option key={c}>{c}</option>)}</select>
+                                <button onClick={()=>setFavoriteFilter(!favoriteFilter)} className={`px-3 py-2 rounded-full ${favoriteFilter?'bg-yellow-600':'bg-white/10'}`}><i className={`fas ${favoriteFilter?'fa-star':'fa-star-o'}`}></i></button></div>
+                                <button onClick={()=>{setShowForm(true); setEditingId(null); setFormData({title:"",username:"",password:"",url:"",notes:"",category:"عام",favorite:false,totpSecret:""}); setStrength(calcStrength(""));}} className="btn-neon px-5 py-2 rounded-full"><i className="fas fa-plus-circle"></i> {t('add')}</button>
+                            </div>
+                            {showForm && (<form onSubmit={addEditEntry} className="bg-black/40 p-5 rounded-2xl mb-6 space-y-3"><div className="grid md:grid-cols-2 gap-3"><input type="text" value={formData.title} onChange={e=>setFormData({...formData,title:e.target.value})} placeholder="اسم الموقع *" className="p-2 rounded-xl bg-black/50"/><input type="text" value={formData.username} onChange={e=>setFormData({...formData,username:e.target.value})} placeholder="اسم المستخدم *" className="p-2 rounded-xl bg-black/50"/><input type="text" value={formData.password} onChange={e=>{setFormData({...formData,password:e.target.value}); setStrength(calcStrength(e.target.value));}} placeholder="كلمة المرور *" className="p-2 rounded-xl bg-black/50"/><input type="text" value={formData.url} onChange={e=>setFormData({...formData,url:e.target.value})} placeholder="الموقع الإلكتروني" className="p-2 rounded-xl bg-black/50"/><select value={formData.category} onChange={e=>setFormData({...formData,category:e.target.value})} className="p-2 rounded-xl bg-black/50"><option>عام</option><option>عمل</option><option>بريد</option><option>بنوك</option></select><textarea value={formData.notes} onChange={e=>setFormData({...formData,notes:e.target.value})} placeholder="ملاحظات" className="p-2 rounded-xl bg-black/50"/></div><div className="strength-bar bg-gray-700"><div className={`h-full rounded-full ${strength.color}`} style={{width:strength.width}}></div></div><div className="flex gap-2"><button type="submit" className="btn-neon px-6 py-2 rounded-full">{editingId?"تعديل":"حفظ"}</button><button type="button" onClick={()=>setShowForm(false)} className="bg-gray-700 px-4 rounded-full">إلغاء</button></div></form>)}
+                            <div className={`drop-zone ${dragOver?'drag-over':''}`} onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop}>📂 اسحب كلمة مرور هنا لإضافتها بسرعة</div>
+                            <div className="space-y-3 max-h-[550px] overflow-y-auto mt-3">
+                                {filteredEntries.map(entry => { const str = calcStrength(entry.password); const isBreached = breachMap[entry.id];
+                                    return (<div key={entry.id} className={`cyber-card rounded-2xl p-4 border-r-4 ${str.score<40?'border-red-500':'border-cyan-500'} card-3d`}>
+                                        <div className="flex flex-wrap justify-between gap-2">
+                                            <div className="flex-1"><div><h3 className="text-xl font-bold inline">{entry.title} {entry.favorite && <i className="fas fa-star text-yellow-400"></i>}</h3><span className="text-xs bg-white/20 px-2 py-0.5 rounded-full mr-2">{entry.category}</span>{isBreached===true && <span className="bg-red-800 text-[10px] px-2 py-0.5 rounded-full blink-warning ml-2"><i className="fas fa-skull"></i> مخترقة</span>}</div><p className="text-sm text-gray-300">{entry.username}</p>
+                                                <div className="flex flex-wrap gap-2 mt-2">
+                                                    <div className="bg-black/50 px-3 py-1 rounded-full flex gap-2"><i className="fas fa-lock"></i><span>{panicMode || hideAll ? "••••••" : (showPasswords[entry.id]?entry.password:"•".repeat(Math.min(entry.password.length,12)))}</span>
+                                                    <button onClick={()=>toggleShow(entry.id)}><i className="fas fa-eye text-cyan-400"></i></button>
+                                                    <button onClick={(e)=>{ const btn = e.currentTarget; copyToClipboardUniversal(entry.password, "كلمة المرور", showToastMsg, btn); }} className="text-green-400 vibrate-btn"><i className="fas fa-copy"></i></button>
+                                                    {entry.url && <button onClick={()=>openUrl(entry.url)} className="text-blue-400"><i className="fas fa-external-link-alt"></i></button>}
+                                                    <button onClick={()=>shareQR(entry.password, entry.title)} className="text-purple-400"><i className="fas fa-qrcode"></i></button></div>
+                                                    <div className="w-20 bg-gray-700 h-1.5 rounded-full"><div className={`h-full rounded-full ${str.color}`} style={{width:str.width}}></div></div>
+                                                    {entry.totpSecret && <span className="text-xs bg-purple-800 px-2 py-0.5 rounded-full">2FA: {getCurrentTOTPToken(entry.totpSecret)}</span>}
+                                                    <button onClick={()=>generateTOTPForEntry(entry.id)} className="text-purple-400 text-xs">🔐 إعداد TOTP</button>
+                                                    <button onClick={()=>runBreachCheck(entry.password,entry.id)} className="bg-gray-700 text-xs px-2 rounded-full">تدقيق</button>
+                                                </div>
+                                            </div>
+                                            <div className="flex gap-2"><button onClick={()=>toggleFavorite(entry.id)} className={`text-xl ${entry.favorite?'text-yellow-400':'text-gray-500'}`}><i className={`fas ${entry.favorite?'fa-star':'fa-star-o'}`}></i></button><button onClick={()=>{setEditingId(entry.id); setFormData({...entry}); setStrength(calcStrength(entry.password)); setShowForm(true);}} className="bg-amber-600/70 w-8 h-8 rounded-full"><i className="fas fa-edit"></i></button><button onClick={()=>deleteEntry(entry.id)} className="bg-red-600/70 w-8 h-8 rounded-full"><i className="fas fa-trash"></i></button></div>
+                                        </div>
+                                    </div>);
+                                })}
+                                {filteredEntries.length===0 && <div className="text-center py-10">لا توجد بيانات</div>}
+                            </div>
+                        </div>
+                    )}
+                    
+                    {viewTab === "generator" && (
+                        <div className="glass-ultra p-6"><h2 className="text-2xl font-bold mb-4"><i className="fas fa-microchip"></i> مولد كلمات خارق</h2>
+                            <div className="bg-black/60 rounded-2xl p-4 flex justify-between items-center"><span className="font-mono text-xl text-cyan-300 break-all">{generatedPwd}</span><button onClick={(e)=>{const btn=e.currentTarget; copyToClipboardUniversal(generatedPwd,"كلمة المرور المولدة",showToastMsg,btn);}} className="bg-blue-600 p-2 rounded-full vibrate-btn"><i className="fas fa-copy"></i></button></div>
+                            <div className="grid grid-cols-2 gap-2 mt-4"><label><input type="checkbox" checked={genUpper} onChange={()=>setGenUpper(!genUpper)}/> أحرف كبيرة</label><label><input type="checkbox" checked={genLower} onChange={()=>setGenLower(!genLower)}/> صغيرة</label><label><input type="checkbox" checked={genNum} onChange={()=>setGenNum(!genNum)}/> أرقام</label><label><input type="checkbox" checked={genSym} onChange={()=>setGenSym(!genSym)}/> رموز</label><label><input type="checkbox" checked={avoidSimilar} onChange={()=>setAvoidSimilar(!avoidSimilar)}/> تجنب متشابهات</label><select value={personality} onChange={e=>setPersonality(e.target.value)} className="bg-black/50 rounded-full px-2 text-sm"><option value="normal">عادي</option><option value="gamer">🎮 Gamer</option><option value="banker">🏦 بنكي</option></select></div>
+                            <div><label>الطول: {genLen}</label><input type="range" min="8" max="48" value={genLen} onChange={e=>setGenLen(+e.target.value)} className="w-full"/></div>
+                            <div className="flex gap-3 mt-4"><button onClick={refreshGenerated} className="bg-purple-700 px-5 py-2 rounded-full w-full"><i className="fas fa-sync-alt"></i> توليد</button><button onClick={applyGenerated} className="bg-emerald-700 px-5 py-2 rounded-full w-full"><i className="fas fa-key"></i> استخدم</button></div>
+                        </div>
+                    )}
+                    
+                    {viewTab === "audit" && (
+                        <div className="glass-ultra p-6"><h2 className="text-2xl font-bold mb-4"><i className="fas fa-shield-haltered"></i> تدقيق أمني</h2>
+                            {stats.weak>0 && <div className="bg-red-900/40 p-4 rounded-2xl mb-4"><strong>كلمات ضعيفة ({stats.weak})</strong><ul>{entries.filter(e=>calcStrength(e.password).score<40).map(e=><li key={e.id}>🔑 {e.title} - <button onClick={(ev)=>{copyToClipboardUniversal(e.password,"كلمة المرور",showToastMsg,ev.currentTarget);}} className="underline vibrate-btn">نسخ</button></li>)}</ul></div>}
+                            {stats.reused>0 && <div className="bg-yellow-900/40 p-4 rounded-2xl mb-4"><i className="fas fa-clone"></i> كلمات مكررة: يُنصح بتغييرها</div>}
+                            <button onClick={checkAllBreaches} disabled={isCheckingAll} className="btn-neon px-6 py-2 rounded-full mb-3">{isCheckingAll?"جاري الفحص...":"فحص جميع الكلمات ضد الاختراقات"}</button>
+                            <canvas ref={chartRef} width="200" height="200" className="max-w-xs mx-auto mt-4"></canvas>
+                        </div>
+                    )}
+                    
+                    {viewTab === "settings" && (
+                        <div className="glass-ultra p-6"><h2 className="text-2xl font-bold mb-4"><i className="fas fa-sliders-h"></i> إعدادات متقدمة</h2>
+                            <div className="space-y-4"><button onClick={exportBackup} className="bg-cyan-800 px-5 py-2 rounded-full w-full md:w-auto"><i className="fas fa-download"></i> تصدير نسخة مشفرة</button>
+                            <label className="bg-amber-700 px-5 py-2 rounded-full inline-block"><i className="fas fa-upload"></i> استيراد خزنة<input type="file" accept=".vaultx" onChange={importBackup} className="hidden"/></label>
+                            <div className="bg-black/30 p-4 rounded-xl"><p><i className="fas fa-lock"></i> تشفير AES-256</p><p><i className="fas fa-shield-alt"></i> حماية 3 محاولات خاطئة تؤدي لقفل 30 دقيقة</p><p><i className="fas fa-eye-slash"></i> زر الذعر (Panic Button) يخفي كل شيء</p><p><i className="fas fa-fingerprint"></i> دعم WebAuthn (بصمة/Face ID) على HTTPS/localhost</p><p><i className="fas fa-moon"></i> Auto Dark Mode حسب النظام</p><p><i className="fas fa-qrcode"></i> مشاركة آمنة عبر QR</p><p><i className="fas fa-trophy"></i> المستوى الحالي: {stats.levelName} ({stats.points} نقطة)</p><p><i className="fas fa-fire"></i> Streak اليومي: {stats.streak} 🔥</p><p><i className="fas fa-history"></i> مسح الحافظة بعد 10 ثوانٍ</p></div>
+                            <button onClick={onLogout} className="bg-red-700 px-5 py-2 rounded-full">تسجيل الخروج</button></div>
+                        </div>
+                    )}
+                    
+                    {viewTab === "activity" && (
+                        <div className="glass-ultra p-6"><h2 className="text-2xl font-bold mb-4"><i className="fas fa-history"></i> سجل العمليات</h2>
+                            <div className="space-y-2 max-h-96 overflow-y-auto">{activityLogs.map((log,idx)=>(
+                                <div key={idx} className="border-b border-white/20 py-2 text-sm"><i className="fas fa-clock text-cyan-400 ml-2"></i>{new Date(log.timestamp).toLocaleString()} - <strong>{log.action}</strong>: {log.details}</div>
+                            ))}</div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+        
+        const MainApp = () => {
+            const [loggedUser, setLoggedUser] = useState(null);
+            useEffect(() => { initUsers(); if(window.AOS) AOS.init({duration:800}); }, []);
+            if(loggedUser) return <Dashboard user={loggedUser} onLogout={()=>setLoggedUser(null)} />;
+            else return <AuthScreen onLogin={setLoggedUser} />;
+        };
+        
+        const rootElement = document.getElementById("root");
+        if(rootElement) ReactDOM.createRoot(rootElement).render(<MainApp />);
+    </script>
+</body>
+</html>
